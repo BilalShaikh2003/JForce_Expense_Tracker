@@ -1,0 +1,35 @@
+
+document.getElementById('userForm').addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const formdata = {
+        name: document.getElementById('username').value,  // Changed to 'name' to match entity
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value
+    };
+   
+    console.log("Form Data Submitted: ", formdata);
+    
+    try {
+        const response = await fetch('http://localhost:8080/api/users/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formdata)
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+            console.log("Login successful:", data);
+            alert("Login successful!");
+            
+        } else {
+            console.error("Login failed:", data);
+            alert("Login failed: " + data);
+        }
+    }
+});
+
+
